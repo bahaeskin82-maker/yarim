@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Yeliz — Giriş</title>
+  <style>
+    :root {
+      --bg-1: #14090e;
+      --bg-2: #2e111f;
+      --card: rgba(34, 13, 23, 0.8);
+      --border: rgba(255, 200, 218, 0.22);
+      --text: #fff6f9;
+      --muted: rgba(255, 246, 249, 0.74);
+      --rose: #ff9ebb;
+      --gold: #f4d3a8;
+      --err: #ff7b8e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100dvh;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 130, 168, 0.22), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(244, 211, 168, 0.14), transparent 45%),
+        linear-gradient(155deg, var(--bg-1), var(--bg-2));
+      display: grid;
+      place-items: center;
+      padding: max(18px, env(safe-area-inset-top)) 18px max(18px, env(safe-area-inset-bottom));
+    }
+
+    .box {
+      width: min(560px, 100%);
+      background: var(--card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: clamp(22px, 5vw, 42px);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.52);
+    }
+
+    .hint-top {
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--gold);
+      background: rgba(244, 211, 168, 0.1);
+      border: 1px solid rgba(244, 211, 168, 0.28);
+      border-radius: 999px;
+      padding: 8px 16px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-family: Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(1.75rem, 5.5vw, 2.5rem);
+      text-align: center;
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+
+    .sub {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 24px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    label { font-size: 0.85rem; color: var(--muted); }
+
+    input {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text);
+      font-size: 16px;
+      outline: none;
+    }
+
+    input:focus { border-color: var(--rose); }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 20px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    button:hover { transform: translateY(-1px); }
+
+    .btn-main {
+      width: 100%;
+      margin-top: 6px;
+      background: linear-gradient(135deg, #ff9ebb, #df6893);
+      color: #1b0912;
+    }
+
+    .btn-soft {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-weight: 500;
+    }
+
+    .error {
+      margin-top: 12px;
+      min-height: 20px;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--err);
+    }
+
+    #app { display: none; }
+
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 22px 0;
+    }
+
+    .stat {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 6px;
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: clamp(1.25rem, 4.5vw, 1.55rem);
+      color: var(--rose);
+    }
+
+    .stat span { font-size: 0.76rem; color: var(--muted); }
+
+    .quote-card {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 22px 10px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    #quote {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.12rem, 3.6vw, 1.5rem);
+      line-height: 1.6;
+    }
+
+    .bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .bar .btn-main { width: auto; flex: 1 1 180px; margin-top: 0; }
+    .bar .btn-soft { flex: 1 1 140px; }
+
+    .music-note {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 14px;
+    }
+  </style>
+</head>
+<body>
+  <section class="box" id="gate">
+    <div class="hint-top">İpucu: Bende ne diye kayıtlısın?</div>
+    <h1>Hoş Geldin</h1>
+    <p class="sub">Bu sayfa sadece ikimize açılıyor.</p>
+
+    <form id="loginForm">
+      <div class="field">
+        <label for="nameInput">İsim</label>
+        <input id="nameInput" type="text" placeholder="Adını yaz..." autocomplete="off" required />
+      </div>
+
+      <div class="field">
+        <label for="passInput">Şifre</label>
+        <input id="passInput" type="password" placeholder="Şifreyi yaz..." required />
+      </div>
+
+      <button class="btn-main" type="submit">Giriş Yap</button>
+      <div class="error" id="errMsg"></div>
+    </form>
+  </section>
+
+  <main class="box" id="app">
+    <div class="hint-top">02.05.2026 · Evliliğe giden yol</div>
+    <h1>İyi ki hayatımdasın, hatunum.</h1>
+    <p class="sub">Tanıştığımız günden beri geçen süre</p>
+
+    <div class="counter-grid">
+      <div class="stat"><strong id="days">0</strong><span>Gün</span></div>
+      <div class="stat"><strong id="hours">0</strong><span>Saat</span></div>
+      <div class="stat"><strong id="mins">0</strong><span>Dakika</span></div>
+      <div class="stat"><strong id="secs">0</strong><span>Saniye</span></div>
+    </div>
+
+    <div class="quote-card">
+      <p id="quote"></p>
+    </div>
+
+    <div class="bar">
+      <button class="btn-main" id="nextBtn" type="button">Başka Bir Söz</button>
+      <button class="btn-soft" id="musicBtn" type="button">Müziği Durdur</button>
+    </div>
+    <div class="music-note" id="musicStatus">Tatlı müzik kutusu çalıyor</div>
+  </main>
+
+  <script>
+    const START_DATE = new Date(2026, 4, 2, 0, 0, 0); // 02/05/2026
+
+    const quotes = [
+      "“Yeliz, hayatımın en doğru planı sensin.”",
+      "“Aynı evin anahtarını hayal etmek bile içimi ferahlatıyor.”",
+      "“Yarım diye başladık, her geçen gün birbirimizi daha çok tamamladık.”",
+      "“Yorgunluğun adı değişti; artık sadece yanında geçecek günleri sayıyorum.”",
+      "“Birlikte yaşlanmak kulağa en sade, en gerçek cümle gibi geliyor.”",
+      "“İyi ki varsın, iyi ki hayatımdasın, iyi ki herşeyimsin.”"
+    ];
+
+    const normalize = (str) =>
+      str.trim().toLocaleLowerCase("tr").replace(/İ/g, "i").replace(/ı/g, "i");
+
+    const gateEl = document.getElementById("gate");
+    const appEl = document.getElementById("app");
+    const errEl = document.getElementById("errMsg");
+    const quoteEl = document.getElementById("quote");
+    const musicBtn = document.getElementById("musicBtn");
+    const musicStatus = document.getElementById("musicStatus");
+
+    let qIdx = 0;
+    quoteEl.textContent = quotes[qIdx];
+
+    let audioCtx = null;
+    let masterGain = null;
+    let noteTimer = null;
+    let musicPlaying = false;
+
+    const pattern = [
+      { f: 523.25, b: 130.81 }, { f: 659.25 }, { f: 783.99 }, { f: 659.25 },
+      { f: 493.88, b: 98.00  }, { f: 587.33 }, { f: 783.99 }, { f: 587.33 },
+      { f: 440.00, b: 110.00 }, { f: 523.25 }, { f: 659.25 }, { f: 523.25 },
+      { f: 523.25, b: 174.61 }, { f: 698.46 }, { f: 880.00 }, { f: 698.46 }
+    ];
+    let step = 0;
+
+    function playBell(freq, dur = 1.9, vol = 0.032) {
+      if (!audioCtx || !masterGain) return;
+      const now = audioCtx.currentTime;
+
+      const osc1 = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc1.type = "sine";
+      osc1.frequency.setValueAtTime(freq, now);
+
+      osc2.type = "sine";
+      osc2.frequency.setValueAtTime(freq * 2, now);
+
+      const g2 = audioCtx.createGain();
+      g2.gain.setValueAtTime(0.007, now);
+      g2.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(vol, now + 0.025);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+      osc1.connect(gain);
+      osc2.connect(g2);
+      g2.connect(gain);
+      gain.connect(masterGain);
+
+      osc1.start(now);
+      osc2.start(now);
+      osc1.stop(now + dur + 0.05);
+      osc2.stop(now + 0.5);
+    }
+
+    function playBass(freq) {
+      if (!audioCtx || !masterGain) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(0.045, now + 0.18);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.8);
+
+      osc.connect(gain);
+      gain.connect(masterGain);
+      osc.start(now);
+      osc.stop(now + 2.9);
+    }
+
+    function tickMusic() {
+      if (!musicPlaying) return;
+      const item = pattern[step % pattern.length];
+      if (item.b) playBass(item.b);
+      playBell(item.f, 2.0, 0.03);
+      step++;
+    }
+
+    function startMusic() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new Ctx();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0.9;
+        masterGain.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      clearInterval(noteTimer);
+      musicPlaying = true;
+      masterGain.gain.setTargetAtTime(0.9, audioCtx.currentTime, 0.15);
+      tickMusic();
+      noteTimer = setInterval(tickMusic, 680);
+      updateMusicUI();
+    }
+
+    function stopMusic() {
+      musicPlaying = false;
+      clearInterval(noteTimer);
+      if (masterGain && audioCtx) {
+        masterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.15);
+      }
+      updateMusicUI();
+    }
+
+    function updateMusicUI() {
+      musicBtn.textContent = musicPlaying ? "Müziği Durdur" : "Müziği Aç";
+      musicStatus.textContent = musicPlaying ? "Tatlı müzik kutusu çalıyor" : "Müzik kapalı";
+    }
+
+    function updateCounter() {
+      const now = new Date();
+      let diff = Math.max(0, now - START_DATE);
+      const days = Math.floor(diff / 86400000);
+      diff %= 86400000;
+      const hours = Math.floor(diff / 3600000);
+      diff %= 3600000;
+      const mins = Math.floor(diff / 60000);
+      const secs = Math.floor((diff % 60000) / 1000);
+
+      document.getElementById("days").textContent = days;
+      document.getElementById("hours").textContent = hours;
+      document.getElementById("mins").textContent = mins;
+      document.getElementById("secs").textContent = secs;
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nameVal = normalize(document.getElementById("nameInput").value);
+      const passVal = normalize(document.getElementById("passInput").value);
+
+      if (nameVal !== "yeliz") {
+        errEl.textContent = "İsim kısmı uyuşmuyor.";
+        return;
+      }
+      if (passVal !== "yarim") {
+        errEl.textContent = "Şifre yanlış, ipucuna bak.";
+        return;
+      }
+
+      errEl.textContent = "";
+      gateEl.style.display = "none";
+      appEl.style.display = "block";
+      updateCounter();
+      setInterval(updateCounter, 1000);
+      startMusic();
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      qIdx = (qIdx + 1) % quotes.length;
+      quoteEl.textContent = quotes[qIdx];
+    });
+
+    musicBtn.addEventListener("click", () => {
+      if (musicPlaying) stopMusic();
+      else startMusic();
+    });
+  </script>
+</body>
+</html>
